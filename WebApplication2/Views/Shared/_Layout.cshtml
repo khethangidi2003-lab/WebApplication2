@@ -1,0 +1,482 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Library System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebApplication2.styles.css" asp-append-version="true" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css for smooth animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-bg: #F8F2DC;
+            --nav-height: 70px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-image: url('/images/library1.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            padding-top: var(--nav-height);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Modern Navigation Bar */
+        .navbar-main {
+            height: var(--nav-height);
+            background: rgba(248, 242, 220, 0.95) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            padding: 0 1rem;
+        }
+
+            .navbar-main.scrolled {
+                background: rgba(248, 242, 220, 0.98) !important;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+                height: 60px;
+            }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #2c3e50 !important;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+        }
+
+            .navbar-brand i {
+                margin-right: 10px;
+                color: #3498db;
+                animation: pulse 2s infinite;
+            }
+
+        @@keyframes pulse {
+            0%
+
+        {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.1);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+
+        }
+
+        /* Navigation Links */
+        .nav-link-wrapper {
+            position: relative;
+            margin: 0 5px;
+        }
+
+        .nav-link-custom {
+            color: #2c3e50 !important;
+            font-weight: 500;
+            padding: 10px 15px !important;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+            .nav-link-custom i {
+                font-size: 1.1rem;
+                transition: transform 0.3s ease;
+            }
+
+            .nav-link-custom:hover {
+                color: #3498db !important;
+                background: rgba(52, 152, 219, 0.1);
+                transform: translateY(-2px);
+            }
+
+                .nav-link-custom:hover i {
+                    transform: scale(1.2);
+                }
+
+            .nav-link-custom.active {
+                color: #fff !important;
+                background: linear-gradient(135deg, #3498db, #2c3e50);
+                box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            }
+
+            /* Animated Underline Effect */
+            .nav-link-custom::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 3px;
+                bottom: 0;
+                left: 50%;
+                background: linear-gradient(90deg, #3498db, #2c3e50);
+                border-radius: 3px;
+                transition: all 0.3s ease;
+                transform: translateX(-50%);
+            }
+
+            .nav-link-custom:hover::after {
+                width: 80%;
+            }
+
+        /* Search Form Styling */
+        .search-form-custom {
+            position: relative;
+            animation: slideInRight 0.5s ease;
+        }
+
+        @@keyframes slideInRight {
+            from
+
+        {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        }
+
+        .search-input-custom {
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 8px 20px;
+            width: 280px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+            .search-input-custom:focus {
+                width: 320px;
+                border-color: #3498db;
+                box-shadow: 0 5px 20px rgba(52, 152, 219, 0.2);
+                outline: none;
+            }
+
+        .search-btn-custom {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            border: none;
+            border-radius: 25px;
+            padding: 8px 20px;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+            .search-btn-custom:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+            }
+
+        /* Mobile Toggle Button */
+        .navbar-toggler-custom {
+            border: none;
+            padding: 5px;
+            background: transparent;
+        }
+
+            .navbar-toggler-custom:focus {
+                box-shadow: none;
+                outline: none;
+            }
+
+        .hamburger {
+            width: 30px;
+            height: 3px;
+            background: #2c3e50;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+            .hamburger::before,
+            .hamburger::after {
+                content: '';
+                position: absolute;
+                width: 30px;
+                height: 3px;
+                background: #2c3e50;
+                left: 0;
+                transition: all 0.3s ease;
+            }
+
+            .hamburger::before {
+                top: -8px;
+            }
+
+            .hamburger::after {
+                bottom: -8px;
+            }
+
+        .navbar-toggler-custom[aria-expanded="true"] .hamburger {
+            background: transparent;
+        }
+
+            .navbar-toggler-custom[aria-expanded="true"] .hamburger::before {
+                transform: rotate(45deg);
+                top: 0;
+            }
+
+            .navbar-toggler-custom[aria-expanded="true"] .hamburger::after {
+                transform: rotate(-45deg);
+                bottom: 0;
+            }
+
+        /* Mobile Menu */
+        @@media (max-width: 992px) {
+            .navbar-collapse-custom
+
+        {
+            background: rgba(248, 242, 220, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 10px;
+            box-shadow: var(--shadow);
+            animation: fadeInDown 0.3s ease;
+        }
+
+        @@keyframes fadeInDown {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .search-form-custom {
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .search-input-custom {
+            width: 100% !important;
+        }
+
+        }
+
+        /* Content Styling */
+        .content-container {
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @@keyframes fadeInUp {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .card, .container, .footer {
+            background-color: var(--light-bg);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: none;
+        }
+
+        /* Notification Badge */
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 2s infinite;
+        }
+
+        @@keyframes bounce {
+            0%, 100%
+
+        {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-3px);
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <!-- Modern Navigation Bar -->
+    <header>
+        <nav class="navbar navbar-main navbar-expand-lg fixed-top" id="mainNavbar">
+            <div class="container-fluid">
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse navbar-collapse-custom" id="navbarContent">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item nav-link-wrapper">
+                            <a class="nav-link-custom" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="fas fa-home"></i>
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li class="nav-item nav-link-wrapper">
+                            <a class="nav-link-custom" asp-area="" asp-controller="Book" asp-action="Index">
+                                <i class="fas fa-book"></i>
+                                <span>Books</span>
+                            </a>
+                        </li>
+                        <li class="nav-item nav-link-wrapper">
+                            <a class="nav-link-custom" asp-area="" asp-controller="Member" asp-action="Index">
+                                <i class="fas fa-users"></i>
+                                <span>Members</span>
+                            </a>
+                        </li>
+                        <li class="nav-item nav-link-wrapper">
+                            <a class="nav-link-custom" asp-area="" asp-controller="Borrow" asp-action="Index">
+                                <i class="fas fa-exchange-alt"></i>
+                                <span>Borrow/Return</span>
+                            </a>
+                        </li>
+                        <li class="nav-item nav-link-wrapper">
+                            <a class="nav-link-custom" asp-area="" asp-controller="Reports" asp-action="Index">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item nav-link-wrapper position-relative">
+                            <a class="nav-link-custom" asp-area="" asp-controller="Notifications" asp-action="Index">
+                                <i class="fas fa-bell"></i>
+                                <span>Notifications</span>
+                                <span class="notification-badge">3</span>
+                            </a>
+                        </li>
+                        <li class="nav-item nav-link-wrapper">
+                            <a class="nav-link-custom" asp-area="" asp-controller="Home" asp-action="Privacy">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Search Form -->
+                    <form asp-controller="Search" asp-action="Index" method="get" class="search-form-custom">
+                        <div class="input-group">
+                            <input type="text" name="query" class="form-control search-input-custom"
+                                   placeholder="Search books or members..." aria-label="Search">
+                            <button class="btn search-btn-custom" type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container content-container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-top footer text-muted mt-5">
+        <div class="container">
+            &copy; 2025 - Library Management System
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNavbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Set active link based on current page
+        $(document).ready(function() {
+            const currentPath = window.location.pathname;
+            $('.nav-link-custom').each(function() {
+                const linkPath = $(this).attr('href');
+                if (currentPath === linkPath || currentPath.startsWith(linkPath + '/')) {
+                    $(this).addClass('active');
+                    $(this).parent().addClass('animate__animated animate__pulse');
+                }
+            });
+
+            // Add hover animation to all nav links
+            $('.nav-link-wrapper').hover(
+                function() {
+                    $(this).find('.nav-link-custom').addClass('animate__animated animate__headShake');
+                },
+                function() {
+                    $(this).find('.nav-link-custom').removeClass('animate__animated animate__headShake');
+                }
+            );
+
+            // Search input focus animation
+            $('.search-input-custom').focus(function() {
+                $(this).parent().addClass('animate__animated animate__pulse');
+            }).blur(function() {
+                $(this).parent().removeClass('animate__animated animate__pulse');
+            });
+        });
+
+        // Mobile menu close on click
+        $(document).on('click', '.navbar-collapse-custom a', function() {
+            if ($(window).width() < 992) {
+                $('.navbar-toggler-custom').click();
+            }
+        });
+    </script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,124 @@
+﻿@{
+    ViewData["Title"] = "Email Notifications";
+}
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-6">📧 Email Notifications</h1>
+        <p class="text-muted">Send automatic reminders for due dates</p>
+    </div>
+
+    <!-- Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle me-2"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Actions Cards -->
+    <div class="row g-4">
+
+        <!-- Send Reminders -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center p-5">
+                    <div class="icon-shape bg-primary text-white rounded-circle p-4 d-inline-block mb-4">
+                        <i class="bi bi-bell fs-2"></i>
+                    </div>
+                    <h4>Send Due Date Reminders</h4>
+                    <p class="text-muted mb-4">
+                        Send email reminders for books due tomorrow and overdue notices.
+                    </p>
+                    <form asp-action="SendReminders" method="post">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-send"></i> Send All Reminders
+                        </button>
+                    </form>
+                    <div class="mt-3 small text-muted">
+                        <i class="bi bi-info-circle"></i> Emails are logged to console in development
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Email -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body text-center p-5">
+                    <div class="icon-shape bg-success text-white rounded-circle p-4 d-inline-block mb-4">
+                        <i class="bi bi-envelope-check fs-2"></i>
+                    </div>
+                    <h4>Test Email System</h4>
+                    <p class="text-muted mb-4">
+                        Send a test email to verify the email system is working.
+                    </p>
+                    <form asp-action="TestEmail" method="get" class="d-inline">
+                        <div class="input-group mb-3">
+                            <input type="email" name="email" class="form-control"
+                                   placeholder="test@example.com" value="test@example.com">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-send-check"></i> Send Test
+                            </button>
+                        </div>
+                    </form>
+                    <div class="mt-3 small text-muted">
+                        <i class="bi bi-console"></i> Check Console for email output
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Information -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-info-circle me-2"></i>
+                        How Email Notifications Work
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>📅 Due Tomorrow Reminders</h6>
+                            <ul>
+                                <li>Sent 1 day before due date</li>
+                                <li>Friendly reminder to return or renew</li>
+                                <li>Includes book title and due date</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>⚠️ Overdue Notices</h6>
+                            <ul>
+                                <li>Sent daily for overdue books</li>
+                                <li>Shows days overdue and late fee</li>
+                                <li>Urgent tone for prompt return</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="bi bi-lightbulb me-2"></i>
+                        <strong>Note:</strong> In development mode, emails are logged to console.
+                        To send real emails, configure SMTP settings in appsettings.json.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

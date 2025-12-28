@@ -1,0 +1,259 @@
+﻿@{
+    ViewData["Title"] = "Library Reports";
+
+    // Get data from ViewBag with null checks
+    var totalBooks = ViewBag.TotalBooks ?? 0;
+    var totalMembers = ViewBag.TotalMembers ?? 0;
+    var totalBorrowings = ViewBag.TotalBorrowings ?? 0;
+    var overdueBooks = ViewBag.OverdueBooks as List<BorrowRecord> ?? new List<BorrowRecord>();
+    var mostBorrowedBooks = ViewBag.MostBorrowedBooks as List<dynamic> ?? new List<dynamic>();
+    var recentActivity = ViewBag.RecentActivity as List<BorrowRecord> ?? new List<BorrowRecord>();
+}
+
+<div class="container-fluid px-4 py-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3">📊 Library Reports</h1>
+            <p class="text-muted mb-0">Analytics and insights for your library</p>
+        </div>
+        <div>
+            <a asp-action="Overdue" class="btn btn-warning me-2">
+                <i class="bi bi-exclamation-triangle"></i> Overdue Books
+            </a>
+            <a asp-action="Popular" class="btn btn-info">
+                <i class="bi bi-star"></i> Popular Books
+            </a>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="small">Total Books</div>
+                            <div class="h2">@totalBooks</div>
+                        </div>
+                        <i class="bi bi-book h1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="small">Total Members</div>
+                            <div class="h2">@totalMembers</div>
+                        </div>
+                        <i class="bi bi-people h1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="small">Total Borrowings</div>
+                            <div class="h2">@totalBorrowings</div>
+                        </div>
+                        <i class="bi bi-arrow-left-right h1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 bg-danger text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="small">Overdue Books</div>
+                            <div class="h2">@overdueBooks.Count</div>
+                        </div>
+                        <i class="bi bi-exclamation-triangle h1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="row g-4">
+
+        <!-- Overdue Books -->
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-exclamation-triangle text-danger me-2"></i>
+                        Overdue Books (@overdueBooks.Count)
+                    </h5>
+                    <a asp-action="Overdue" class="btn btn-sm btn-outline-danger">View All</a>
+                </div>
+                <div class="card-body">
+                    @if (overdueBooks.Any())
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var record in overdueBooks.Take(5))
+                            {
+                                var daysOverdue = (DateTime.Now - record.DueDate).Days;
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h6 class="mb-1">@record.Book?.Title</h6>
+                                            <p class="mb-1 text-muted small">
+                                                Borrowed by: @record.Member?.FirstName @record.Member?.LastName
+                                            </p>
+                                            <small class="text-danger">
+                                                <i class="bi bi-calendar-x"></i>
+                                                Due: @record.DueDate.ToString("dd MMM yyyy")
+                                                (@daysOverdue days overdue)
+                                            </small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="text-danger fw-bold">R@(daysOverdue * 5)</div>
+                                            <small class="text-muted">Late fee</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="bi bi-check-circle text-success" style="font-size: 3rem;"></i>
+                            <p class="mt-3">No overdue books! 🎉</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Most Popular Books -->
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="bi bi-star text-warning me-2"></i>
+                        Most Borrowed Books
+                    </h5>
+                    <a asp-action="Popular" class="btn btn-sm btn-outline-warning">View All</a>
+                </div>
+                <div class="card-body">
+                    @if (mostBorrowedBooks.Any())
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (dynamic item in mostBorrowedBooks)
+                            {
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">@item.Book.Title</h6>
+                                            <p class="mb-1 text-muted small">@item.Book.Author</p>
+                                        </div>
+                                        <div class="text-end">
+                                            <span class="badge bg-warning">@item.BorrowCount times</span>
+                                            <div class="text-muted small">Borrowed</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="bi bi-book text-muted" style="font-size: 3rem;"></i>
+                            <p class="mt-3">No borrowing data yet</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="bi bi-clock-history me-2"></i>
+                        Recent Library Activity
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (recentActivity.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Book</th>
+                                        <th>Member</th>
+                                        <th>Action</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var activity in recentActivity)
+                                    {
+                                        <tr>
+                                            <td>@activity.BorrowDate.ToString("dd MMM yy")</td>
+                                            <td>@activity.Book?.Title</td>
+                                            <td>@activity.Member?.FirstName @activity.Member?.LastName</td>
+                                            <td>
+                                                @if (activity.IsReturned)
+                                                {
+                                                    <span class="badge bg-success">Returned</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-primary">Borrowed</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (!activity.IsReturned && activity.DueDate < DateTime.Now)
+                                                {
+                                                    <span class="badge bg-danger">Overdue</span>
+                                                }
+                                                else if (!activity.IsReturned)
+                                                {
+                                                    <span class="badge bg-warning">Due @activity.DueDate.ToString("dd MMM")</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Completed</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="bi bi-activity text-muted" style="font-size: 3rem;"></i>
+                            <p class="mt-3">No recent activity</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

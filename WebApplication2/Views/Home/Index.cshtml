@@ -1,0 +1,527 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    /* ===== GLOBAL STYLES ===== */
+    .dashboard-container {
+        min-height: calc(100vh - 200px);
+    }
+
+    /* ===== PAGE BACKGROUND ===== */
+    /* REMOVED: This was hiding the library background image */
+    /* body {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        } */
+
+    /* Keep only the font family */
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* ===== HEADER ===== */
+    .dashboard-header {
+        border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+        padding-bottom: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .dashboard-title {
+        font-weight: 700;
+        color: #0f172a;
+        font-size: 1.75rem;
+    }
+
+    .dashboard-subtitle {
+        color: #64748b;
+        font-size: 0.95rem;
+    }
+
+    .dashboard-badge {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #ffffff;
+        padding: 0.5rem 1rem;
+        border-radius: 0.75rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    /* ===== STAT CARDS ===== */
+    .stat-card {
+        border: none;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.85);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 10px 25px rgba(0, 0, 0, 0.03);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow: hidden;
+        position: relative;
+        backdrop-filter: blur(5px);
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 15px 35px rgba(0, 0, 0, 0.05);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: 1rem 1rem 0 0;
+        }
+
+        .stat-card:nth-child(1)::before {
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+        }
+
+        .stat-card:nth-child(2)::before {
+            background: linear-gradient(90deg, #10b981, #34d399);
+        }
+
+        .stat-card:nth-child(3)::before {
+            background: linear-gradient(90deg, #0ea5e9, #3b82f6);
+        }
+
+        .stat-card:nth-child(4)::before {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+        }
+
+    .stat-label {
+        color: #64748b;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+        font-size: 2.25rem;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1;
+    }
+
+    .stat-icon {
+        font-size: 2.5rem;
+        opacity: 0.9;
+    }
+
+    /* ===== SECTION CARDS ===== */
+    .section-card {
+        border: none;
+        border-radius: 1rem;
+        background: rgba(255, 255, 255, 0.85);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 10px 25px rgba(0, 0, 0, 0.03);
+        backdrop-filter: blur(5px);
+    }
+
+    .section-header {
+        font-weight: 700;
+        color: #0f172a;
+        font-size: 1.1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(241, 245, 249, 0.5);
+    }
+
+    /* ===== ACTION BUTTONS ===== */
+    .action-card {
+        border: 1px solid rgba(226, 232, 240, 0.5);
+        border-radius: 0.875rem;
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        color: #0f172a;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: block;
+        height: 100%;
+        backdrop-filter: blur(5px);
+    }
+
+        .action-card:hover {
+            background: #0f172a;
+            color: #ffffff;
+            transform: translateY(-3px);
+            border-color: #0f172a;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+        }
+
+    .action-icon {
+        font-size: 1.75rem;
+        margin-bottom: 1rem;
+        display: inline-block;
+        padding: 0.75rem;
+        border-radius: 0.75rem;
+        background: rgba(248, 250, 252, 0.7);
+    }
+
+    .action-card:hover .action-icon {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .action-title {
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .action-desc {
+        font-size: 0.85rem;
+        opacity: 0.7;
+    }
+
+    /* ===== PROGRESS BAR ===== */
+    .progress-container {
+        background: rgba(241, 245, 249, 0.7);
+        border-radius: 1rem;
+        overflow: hidden;
+        height: 10px;
+    }
+
+    .progress-fill {
+        height: 100%;
+        border-radius: 1rem;
+        background: linear-gradient(90deg, #0f172a, #334155);
+        transition: width 1s ease-in-out;
+    }
+
+    /* ===== METRIC BOXES ===== */
+    .metric-box {
+        background: rgba(248, 250, 252, 0.7);
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        backdrop-filter: blur(3px);
+    }
+
+    .metric-label {
+        color: #64748b;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .metric-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    /* ===== ACTIVITY FEED ===== */
+    .activity-item {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(241, 245, 249, 0.5);
+    }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+    .activity-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+    }
+
+        .activity-icon.book {
+            background: rgba(224, 231, 255, 0.8);
+            color: #4f46e5;
+        }
+
+        .activity-icon.member {
+            background: rgba(209, 250, 229, 0.8);
+            color: #059669;
+        }
+
+        .activity-icon.borrow {
+            background: rgba(254, 243, 199, 0.8);
+            color: #d97706;
+        }
+
+    /* ===== ALERTS ===== */
+    .alert-light {
+        background-color: rgba(255, 255, 255, 0.85);
+        border-color: rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(5px);
+    }
+
+    /* ===== RESPONSIVE ADJUSTMENTS ===== */
+    @@media (max-width: 768px) {
+        .stat-value {
+            font-size: 1.75rem;
+        }
+
+        .action-card {
+            padding: 1rem;
+        }
+    }
+</style>
+
+<div class="container-fluid px-4 py-4 dashboard-container">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center">
+            <div>
+                <h1 class="dashboard-title">Library Dashboard</h1>
+                <p class="dashboard-subtitle mb-0">Welcome to your neighborhood library management system</p>
+            </div>
+            <div class="mt-3 mt-md-0">
+                <span class="dashboard-badge">
+                    <i class="bi bi-shield-check me-2"></i>Librarian Panel
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="row g-4 mb-5">
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Total Books</div>
+                        <div class="stat-value mt-2">@ViewData["TotalBooks"]</div>
+                        <div class="text-success small mt-2">
+                            <i class="bi bi-arrow-up"></i> In catalog
+                        </div>
+                    </div>
+                    <i class="bi bi-book stat-icon"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Available</div>
+                        <div class="stat-value mt-2">@ViewData["AvailableBooks"]</div>
+                        <div class="text-muted small mt-2">Ready for borrowing</div>
+                    </div>
+                    <i class="bi bi-check-circle stat-icon"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Members</div>
+                        <div class="stat-value mt-2">@ViewData["TotalMembers"]</div>
+                        <div class="text-info small mt-2">
+                            <i class="bi bi-person-plus"></i> Registered
+                        </div>
+                    </div>
+                    <i class="bi bi-people stat-icon"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div class="stat-label">Borrowed</div>
+                        <div class="stat-value mt-2">@ViewData["BorrowedBooks"]</div>
+                        <div class="text-warning small mt-2">Currently checked out</div>
+                    </div>
+                    <i class="bi bi-arrow-left-right stat-icon"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="row g-4 mb-5">
+
+        <!-- QUICK ACTIONS -->
+        <div class="col-lg-7">
+            <div class="section-card p-4 h-100">
+                <div class="section-header">Quick Actions</div>
+
+                <div class="row g-3 mt-3">
+                    <div class="col-md-6">
+                        <a asp-controller="Book" asp-action="Create" class="action-card">
+                            <div class="action-icon">
+                                <i class="bi bi-plus-lg"></i>
+                            </div>
+                            <div class="action-title">Add New Book</div>
+                            <div class="action-desc">Add book to library catalog</div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6">
+                        <a asp-controller="Member" asp-action="Create" class="action-card">
+                            <div class="action-icon">
+                                <i class="bi bi-person-plus"></i>
+                            </div>
+                            <div class="action-title">Register Member</div>
+                            <div class="action-desc">Add new library member</div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6">
+                        <a asp-controller="Book" asp-action="Index" class="action-card">
+                            <div class="action-icon">
+                                <i class="bi bi-search"></i>
+                            </div>
+                            <div class="action-title">Browse Books</div>
+                            <div class="action-desc">View complete book catalog</div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6">
+                        <a asp-controller="Member" asp-action="Index" class="action-card">
+                            <div class="action-icon">
+                                <i class="bi bi-list-ul"></i>
+                            </div>
+                            <div class="action-title">View Members</div>
+                            <div class="action-desc">See all registered members</div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SYSTEM OVERVIEW -->
+        <div class="col-lg-5">
+            <div class="section-card p-4 h-100">
+                <div class="section-header">System Overview</div>
+
+                <div class="mt-4">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="metric-label">Library Capacity</span>
+                        <span class="fw-bold">
+                            @{
+                                int capacity = 1000;
+                                int used = Convert.ToInt32(ViewData["TotalBooks"]);
+                                int capacityPercent = capacity > 0 ? (used * 100) / capacity : 0;
+                            }
+                            @capacityPercent%
+                        </span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-fill" style="width: @capacityPercent%"></div>
+                    </div>
+                    <div class="text-muted small mt-2">
+                        @used of @capacity books capacity used
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-6">
+                        <div class="metric-box">
+                            <div class="metric-label">Books per Member</div>
+                            <div class="metric-value mt-2">
+                                @{
+                                    int bpm = Convert.ToInt32(ViewData["TotalMembers"]) > 0
+                                    ? Convert.ToInt32(ViewData["TotalBooks"]) / Convert.ToInt32(ViewData["TotalMembers"])
+                                    : 0;
+                                }
+                                @bpm
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="metric-box">
+                            <div class="metric-label">Availability Rate</div>
+                            <div class="metric-value mt-2">
+                                @{
+                                    int rate = Convert.ToInt32(ViewData["TotalBooks"]) > 0
+                                    ? (Convert.ToInt32(ViewData["AvailableBooks"]) * 100) / Convert.ToInt32(ViewData["TotalBooks"])
+                                    : 0;
+                                }
+                                @rate%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-top">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="metric-label">Database Status</span>
+                        <span class="badge bg-success">
+                            <i class="bi bi-check-circle me-1"></i>Connected
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GETTING STARTED / TIPS -->
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="section-card p-4">
+                <div class="section-header">Getting Started</div>
+
+                <div class="row mt-3">
+                    <div class="col-md-8">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="activity-icon book me-3">
+                                        <i class="bi bi-book"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">Add Books</div>
+                                        <small class="text-muted">Start with 5+ books</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="activity-icon member me-3">
+                                        <i class="bi bi-person"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">Register Members</div>
+                                        <small class="text-muted">Add 3+ members</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="activity-icon borrow me-3">
+                                        <i class="bi bi-arrow-left-right"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">Process Loans</div>
+                                        <small class="text-muted">Start borrowing books</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="alert alert-light border mt-3 mt-md-0">
+                            <div class="d-flex">
+                                <i class="bi bi-lightbulb text-warning me-2 fs-5"></i>
+                                <div>
+                                    <strong>Tip:</strong> Use the top navigation menu to quickly access all features of your library system.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Bootstrap Icons CDN (if not already included) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">

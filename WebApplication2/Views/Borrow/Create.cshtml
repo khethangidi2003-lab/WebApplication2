@@ -1,0 +1,110 @@
+﻿@{
+    ViewData["Title"] = "Borrow a Book";
+
+    var availableBooks = ViewBag.AvailableBooks as List<Book> ?? new List<Book>();
+    var members = ViewBag.Members as List<Member> ?? new List<Member>();
+}
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-6">📖 Borrow a Book</h1>
+        <p class="text-muted">Select a member and book to process borrowing</p>
+    </div>
+
+    <!-- Messages -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle me-2"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Form -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <form asp-action="Create" method="post">
+
+                        <!-- Select Member -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Select Member</label>
+                            @if (members.Any())
+                            {
+                                <select name="memberId" class="form-select form-select-lg" required>
+                                    <option value="">Choose a member...</option>
+                                    @foreach (var member in members)
+                                    {
+                                        <option value="@member.Id">
+                                            @member.FirstName @member.LastName (@member.Email)
+                                        </option>
+                                    }
+                                </select>
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning">
+                                    <i class="bi bi-exclamation-triangle me-2"></i>
+                                    No members registered. <a asp-controller="Member" asp-action="Create">Register a member first</a>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Select Book -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Select Book</label>
+                            @if (availableBooks.Any())
+                            {
+                                <select name="bookId" class="form-select form-select-lg" required>
+                                    <option value="">Choose a book...</option>
+                                    @foreach (var book in availableBooks)
+                                    {
+                                        <option value="@book.Id">
+                                            @book.Title by @book.Author (@book.AvailableCopies available)
+                                        </option>
+                                    }
+                                </select>
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning">
+                                    <i class="bi bi-exclamation-triangle me-2"></i>
+                                    No books available for borrowing. <a asp-controller="Book" asp-action="Create">Add books first</a>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Info Box -->
+                        <div class="alert alert-info">
+                            <div class="d-flex">
+                                <i class="bi bi-info-circle me-3 fs-4"></i>
+                                <div>
+                                    <strong>Note:</strong> Books are borrowed for 14 days. Late fee: R5 per day.
+                                    The due date will be automatically calculated.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary me-md-2">
+                                <i class="bi bi-arrow-left"></i> Back
+                            </a>
+                            @if (members.Any() && availableBooks.Any())
+                            {
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle"></i> Process Borrowing
+                                </button>
+                            }
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

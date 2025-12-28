@@ -1,0 +1,98 @@
+﻿@{
+    ViewData["Title"] = "Popular Books";
+    var popularBooks = ViewBag.PopularBooks as List<dynamic> ?? new List<dynamic>();
+}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3">⭐ Popular Books</h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Reports
+        </a>
+    </div>
+
+    @if (popularBooks.Any())
+    {
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Book Title</th>
+                                <th>Author</th>
+                                <th>Available</th>
+                                <th>Times Borrowed</th>
+                                <th>Popularity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int rank = 1;
+                                foreach (dynamic item in popularBooks)
+                                {
+                                    <tr>
+                                        <td>
+                                            @if (rank == 1)
+                                            {
+                                                <span class="badge bg-warning">🥇 #@rank</span>
+                                            }
+                                            else if (rank == 2)
+                                            {
+                                                <span class="badge bg-secondary">🥈 #@rank</span>
+                                            }
+                                            else if (rank == 3)
+                                            {
+                                                <span class="badge bg-danger">🥉 #@rank</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted">#@rank</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <strong>@item.Book.Title</strong><br>
+                                            <small class="text-muted">ISBN: @item.Book.ISBN</small>
+                                        </td>
+                                        <td>@item.Book.Author</td>
+                                        <td>
+                                            <span class="badge bg-info">@item.Book.AvailableCopies available</span>
+                                        </td>
+                                        <td>
+                                            <span class="fw-bold">@item.BorrowCount</span> times
+                                        </td>
+                                        <td>
+                                            @{
+                                                int maxBorrows = ((dynamic)popularBooks[0]).BorrowCount;
+                                                int percentage = (int)((item.BorrowCount * 100) / maxBorrows);
+                                            }
+                                            <div class="progress" style="height: 10px;">
+                                                <div class="progress-bar bg-success" style="width: @percentage%"></div>
+                                            </div>
+                                            <small class="text-muted">@percentage% of top book</small>
+                                        </td>
+                                    </tr>
+                                    rank++;
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-book text-muted" style="font-size: 4rem;"></i>
+            <h3 class="mt-4">No borrowing data yet</h3>
+            <p class="text-muted">Start borrowing books to see popularity rankings.</p>
+            <a asp-controller="Borrow" asp-action="Create" class="btn btn-primary mt-3">
+                <i class="bi bi-arrow-left-right"></i> Borrow a Book
+            </a>
+        </div>
+    }
+
+</div>

@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Return a Book";
+
+    var activeBorrowings = ViewBag.ActiveBorrowings as List<BorrowRecord> ?? new List<BorrowRecord>();
+}
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+        <h1 class="display-6">📚 Return a Book</h1>
+        <p class="text-muted">Select a book to mark as returned</p>
+    </div>
+
+    <!-- Messages -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle me-2"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Active Borrowings -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Active Borrowings</h5>
+        </div>
+        <div class="card-body">
+            @if (activeBorrowings.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Member</th>
+                                <th>Title</th>
+                                <th>ISBN</th>
+                                <th>Borrowed Date</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var borrowing in activeBorrowings)
+                            {
+                                var isOverdue = borrowing.DueDate < DateTime.Now;
+                                var daysLate = isOverdue ? (DateTime.Now - borrowing.DueDate).Days : 0;
+
+                                <tr>
+                                    <td>@(borrowing.Member.FirstName + " " + borrowing.Member.LastName)</td>
+                                    <td>@borrowing.Book.Title</td>
+                                    <td>@borrowing.Book.ISBN</td>
+                                    <td>@borrowing.BorrowDate.ToString("dd MMM yyyy")</td>
+                                    <td>
+                                        <span class="@(isOverdue ? "text-danger fw-bold" : "")">
+                                            @borrowing.DueDate.ToString("dd MMM yyyy")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @if (isOverdue)
+                                        {
+                                            <span class="badge bg-danger">
+                                                Overdue (@daysLate days)
+                                            </span>
+                                            <div class="small text-danger mt-1">
+                                                Late fee: R@(daysLate * 5)
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">On Time</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <form asp-action="ProcessReturn" method="post">
+                                            <input type="hidden" name="borrowRecordId" value="@borrowing.Id" />
+                                            <button type="submit" class="btn btn-sm btn-warning">
+                                                <i class="bi bi-check-circle"></i> Mark Returned
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-check-circle text-success" style="font-size: 3rem;"></i>
+                    <h5 class="mt-3">All books returned</h5>
+                    <p class="text-muted">No active borrowings at the moment</p>
+                    <a asp-action="Index" class="btn btn-outline-primary mt-2">
+                        <i class="bi bi-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+</div>
